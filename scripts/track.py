@@ -135,7 +135,13 @@ def previous_snapshot(exclude_date):
 
 
 def compute_delta(curr, prev):
-    delta = {"date": curr["date"], "baseline": prev is None, "changes": []}
+    delta = {
+        "date": curr["date"],
+        "previous_date": (prev or {}).get("date"),
+        "baseline": prev is None,
+        "changes": [],
+        "competitor_changes": [],
+    }
     if prev is None:
         return delta
     for loc_id, loc in curr["locations"].items():
@@ -152,7 +158,39 @@ def compute_delta(curr, prev):
                     "to": now,
                     "direction": _direction(before, now),
                 })
+            if kw in prev_kw:
+                comp = _competitor_delta(
+                    (prev_kw.get(kw) or {}).get("competitors") or [],
+                    data.get("competitors") or [],
+                )
+                if any(comp.values()):
+                    delta["competitor_changes"].append(
+                        {"location": loc_id, "keyword": kw, **comp})
     return delta
+
+
+def _competitor_delta(prev_comps, curr_comps):
+    """Who entered / left the tracked top-N, and how the stayers moved."""
+    before = {c["name"]: c for c in prev_comps}
+    after = {c["name"]: c for c in curr_comps}
+    out = {"entered": [], "dropped": [], "rank_changes": [], "review_changes": []}
+    for name, c in after.items():
+        p = before.get(name)
+        if p is None:
+            out["entered"].append(c)
+            continue
+        if c.get("rank") != p.get("rank"):
+            out["rank_changes"].append(
+                {"name": name, "from": p.get("rank"), "to": c.get("rank")})
+        if c.get("rating") != p.get("rating") or c.get("reviews") != p.get("reviews"):
+            out["review_changes"].append({
+                "name": name,
+                "rating_from": p.get("rating"), "rating_to": c.get("rating"),
+                "reviews_from": p.get("reviews"), "reviews_to": c.get("reviews"),
+                "reviews_delta": (c.get("reviews") or 0) - (p.get("reviews") or 0),
+            })
+    out["dropped"] = [c for name, c in before.items() if name not in after]
+    return out
 
 
 def _direction(before, now):
