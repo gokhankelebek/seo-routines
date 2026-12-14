@@ -135,9 +135,11 @@ def previous_snapshot(exclude_date):
 
 
 def compute_delta(curr, prev):
-    delta = {"date": curr["date"], "baseline": prev is None, "changes": []}
+    delta = {"date": curr["date"], "baseline": prev is None, "changes": [],
+             "competitor_changes": []}
     if prev is None:
         return delta
+    delta["previous_date"] = prev.get("date")
     for loc_id, loc in curr["locations"].items():
         prev_loc = (prev.get("locations") or {}).get(loc_id, {})
         prev_kw = prev_loc.get("keywords", {})
@@ -152,7 +154,32 @@ def compute_delta(curr, prev):
                     "to": now,
                     "direction": _direction(before, now),
                 })
+            comp = _competitor_delta((prev_kw.get(kw) or {}).get("competitors") or [],
+                                     data.get("competitors") or [])
+            if any(comp.values()):
+                delta["competitor_changes"].append({"location": loc_id, "keyword": kw, **comp})
     return delta
+
+
+def _competitor_delta(before, now):
+    """Entrants, drop-outs and rank/rating/review changes among top competitors."""
+    old = {c["name"]: c for c in before}
+    new = {c["name"]: c for c in now}
+    moved = []
+    for name, c in new.items():
+        o = old.get(name)
+        if o and any(o.get(k) != c.get(k) for k in ("rank", "rating", "reviews")):
+            moved.append({
+                "name": name,
+                "rank": [o.get("rank"), c.get("rank")],
+                "rating": [o.get("rating"), c.get("rating")],
+                "reviews": [o.get("reviews"), c.get("reviews")],
+            })
+    return {
+        "entered": [c for n, c in new.items() if n not in old],
+        "dropped": [c for n, c in old.items() if n not in new],
+        "changed": moved,
+    }
 
 
 def _direction(before, now):

@@ -1,5 +1,339 @@
 {
-  "date": "2026-08-31",
-  "baseline": true,
-  "changes": []
+  "date": "2026-12-14",
+  "baseline": false,
+  "changes": [
+    {
+      "location": "strip",
+      "keyword": "mediterranean restaurant las vegas strip",
+      "from": 1,
+      "to": 2,
+      "direction": "down"
+    },
+    {
+      "location": "fremont",
+      "keyword": "late night food fremont street",
+      "from": 48,
+      "to": 8,
+      "direction": "up"
+    },
+    {
+      "location": "fremont",
+      "keyword": "turkish food downtown las vegas",
+      "from": 1,
+      "to": 2,
+      "direction": "down"
+    }
+  ],
+  "competitor_changes": [
+    {
+      "location": "strip",
+      "keyword": "halal food las vegas strip",
+      "entered": [],
+      "dropped": [],
+      "changed": [
+        {
+          "name": "Dave's Hot Chicken",
+          "rank": [
+            1,
+            1
+          ],
+          "rating": [
+            4.4,
+            4.4
+          ],
+          "reviews": [
+            936,
+            1118
+          ]
+        }
+      ]
+    },
+    {
+      "location": "strip",
+      "keyword": "mediterranean restaurant las vegas strip",
+      "entered": [
+        {
+          "name": "Carbone Riviera",
+          "rank": 1,
+          "rating": 4.1,
+          "reviews": 402
+        }
+      ],
+      "dropped": [
+        {
+          "name": "Le Cirque",
+          "rank": 6,
+          "rating": 4.6,
+          "reviews": 759
+        }
+      ],
+      "changed": [
+        {
+          "name": "Eiffel Tower Restaurant",
+          "rank": [
+            2,
+            3
+          ],
+          "rating": [
+            4.6,
+            4.6
+          ],
+          "reviews": [
+            6493,
+            6601
+          ]
+        },
+        {
+          "name": "Battista's Hole in the Wall",
+          "rank": [
+            3,
+            4
+          ],
+          "rating": [
+            4.5,
+            4.5
+          ],
+          "reviews": [
+            8403,
+            8676
+          ]
+        },
+        {
+          "name": "Ramen-Ya (Katana-ya)",
+          "rank": [
+            4,
+            5
+          ],
+          "rating": [
+            4.3,
+            4.3
+          ],
+          "reviews": [
+            2383,
+            2440
+          ]
+        },
+        {
+          "name": "Alexxa's",
+          "rank": [
+            5,
+            6
+          ],
+          "rating": [
+            4.5,
+            4.5
+          ],
+          "reviews": [
+            11166,
+            12554
+          ]
+        }
+      ]
+    },
+    {
+      "location": "fremont",
+      "keyword": "doner near me",
+      "entered": [
+        {
+          "name": "Sultan’s Grill Las Vegas",
+          "rank": 3,
+          "rating": 4.2,
+          "reviews": 116
+        }
+      ],
+      "dropped": [
+        {
+          "name": "Market Street Café",
+          "rank": 2,
+          "rating": 4.2,
+          "reviews": 1905
+        },
+        {
+          "name": "The Meltdown",
+          "rank": 3,
+          "rating": 2.4,
+          "reviews": 10
+        },
+        {
+          "name": "American Coney Island Las Vegas",
+          "rank": 4,
+          "rating": 3.9,
+          "reviews": 1071
+        },
+        {
+          "name": "Saginaw's Delicatessen",
+          "rank": 6,
+          "rating": 3.9,
+          "reviews": 715
+        }
+      ],
+      "changed": [
+        {
+          "name": "Lanai Express at Fremont Casino",
+          "rank": [
+            5,
+            2
+          ],
+          "rating": [
+            2.9,
+            2.9
+          ],
+          "reviews": [
+            271,
+            273
+          ]
+        }
+      ]
+    },
+    {
+      "location": "fremont",
+      "keyword": "mediterranean restaurant downtown las vegas",
+      "entered": [
+        {
+          "name": "Daily Dose Cafe",
+          "rank": 3,
+          "rating": 4.8,
+          "reviews": 551
+        }
+      ],
+      "dropped": [],
+      "changed": [
+        {
+          "name": "Sultan’s Grill Las Vegas",
+          "rank": [
+            2,
+            2
+          ],
+          "rating": [
+            4.2,
+            4.2
+          ],
+          "reviews": [
+            113,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "location": "fremont",
+      "keyword": "shawarma fremont street",
+      "entered": [],
+      "dropped": [],
+      "changed": [
+        {
+          "name": "Sultan’s Grill Las Vegas",
+          "rank": [
+            2,
+            2
+          ],
+          "rating": [
+            4.2,
+            4.2
+          ],
+          "reviews": [
+            113,
+            116
+          ]
+        }
+      ]
+    },
+    {
+      "location": "fremont",
+      "keyword": "late night food fremont street",
+      "entered": [
+        {
+          "name": "Dirt Dog - Fremont",
+          "rank": 1,
+          "rating": 4.9,
+          "reviews": 3423
+        },
+        {
+          "name": "Park On Fremont",
+          "rank": 2,
+          "rating": 4.4,
+          "reviews": 2313
+        },
+        {
+          "name": "Hammered Harry's Las Vegas",
+          "rank": 4,
+          "rating": 4.7,
+          "reviews": 1860
+        },
+        {
+          "name": "8 East",
+          "rank": 5,
+          "rating": 4.7,
+          "reviews": 1102
+        }
+      ],
+      "dropped": [
+        {
+          "name": "American Coney Island Las Vegas",
+          "rank": 2,
+          "rating": 3.9,
+          "reviews": 1071
+        },
+        {
+          "name": "LONGBAR",
+          "rank": 3,
+          "rating": 4.4,
+          "reviews": 31
+        },
+        {
+          "name": "Tacos & Miches Fremont",
+          "rank": 4,
+          "rating": 4.2,
+          "reviews": 1257
+        },
+        {
+          "name": "Street Tacos LV",
+          "rank": 5,
+          "rating": 4.4,
+          "reviews": 85
+        }
+      ],
+      "changed": [
+        {
+          "name": "Fremont Food Hall",
+          "rank": [
+            1,
+            3
+          ],
+          "rating": [
+            4.4,
+            4.3
+          ],
+          "reviews": [
+            34,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "location": "fremont",
+      "keyword": "turkish food downtown las vegas",
+      "entered": [],
+      "dropped": [],
+      "changed": [
+        {
+          "name": "Sultan’s Grill Las Vegas",
+          "rank": [
+            2,
+            3
+          ],
+          "rating": [
+            4.2,
+            4.2
+          ],
+          "reviews": [
+            113,
+            116
+          ]
+        }
+      ]
+    }
+  ],
+  "previous_date": "2026-08-31"
 }
